@@ -128,6 +128,18 @@ arasından başka bir konu da seçebilirsin.
 
 ## Use the benchmark elsewhere
 
+[Run the article check in CI](.github/workflows/article-retrieval.yml) with
+[RAG Regression Check](https://github.com/marketplace/actions/rag-regression-check).
+The [exporter](docs/export_rankings.py) ranks sentence chunks with BM25 and
+keeps the first five distinct articles with positive scores. The labelled
+article appears in the top five for 55 of 58 questions. This is an easier
+test than finding the answer passage in the table below.
+
+To reproduce it, run `python docs/export_rankings.py > candidate.json` after
+installation. Compare the output with the [reference rankings](docs/bm25-articles.json)
+before updating the baseline. A change to the corpus or labels needs a fresh
+comparison on the same data.
+
 To compare embedding models on the same data, use MTEB's
 [`TurkishRAGEvalRetrieval`](https://github.com/embeddings-benchmark/mteb/blob/46446fd2c0059e4e60f9e86b8b065f3445416677/mteb/tasks/retrieval/tur/turkish_rag_eval.py)
 task. For an example outside Python, see the
