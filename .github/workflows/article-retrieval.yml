@@ -21,7 +21,7 @@ on:
       - '.github/workflows/article-retrieval.yml'
       - 'pyproject.toml'
 concurrency:
-  group: article-retrieval-${{ github.event.pull_request.number || github.ref }}
+  group: article-retrieval-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 permissions:
   contents: read
