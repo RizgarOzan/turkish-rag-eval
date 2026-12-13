@@ -135,7 +135,13 @@ keeps the first five distinct articles with positive scores. The labelled
 article appears in the top five for 55 of 58 questions. This is an easier
 test than finding the answer passage in the table below.
 
-To reproduce it, run `python docs/export_rankings.py > candidate.json` after
+On a pull request, CI runs the base and proposed retrieval code against the
+same questions, corpus and dependency versions. On a push to main it compares
+with the previous commit. [Run it manually](https://github.com/RizgarOzan/turkish-rag-eval/actions/workflows/article-retrieval.yml)
+to compare against the stored reference instead. A drop in any metric at
+five results fails the check. Stale runs on the same branch are cancelled.
+
+To reproduce the manual check, run `python docs/export_rankings.py > candidate.json` after
 installation. Compare the output with the [reference rankings](docs/bm25-articles.json)
 before updating the baseline. A change to the corpus or labels needs a fresh
 comparison on the same data.
