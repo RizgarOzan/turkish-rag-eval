@@ -10,16 +10,130 @@ chunking strategies, four retrievers and six embedding models on a
 hand-labelled Turkish gold set, with confidence intervals and query cost, and
 runs the same comparison on your own documents.
 
+**Which search would you ship?** On 58 Turkish questions, sentence BM25
+found the answer in the first five results 37 times. Hierarchical hybrid
+search did it 40 times. The averages hide some reversals.
+
+| Question | Sentence BM25 | Hierarchical dense | Hierarchical hybrid |
+|---|---:|---:|---:|
+| q008 · Astımın kalıtımla ilgisi ne kadar güçlü? | 1 | miss | 7 |
+| q022 · Unutkanlık hastalığında genetik sebeplerin payı ne kadar? | miss | 4 | 1 |
+
+Each number is the rank of the first passage containing the labelled answer
+in the correct document. A miss means no match in the first ten. The BM25
+column uses five-character stems. These configurations differ in chunking
+as well as retrieval.
+
+<details>
+<summary>Compare all 58 questions · Tüm soruları karşılaştır</summary>
+
+| Question | Sentence BM25 | Hierarchical dense | Hierarchical hybrid |
+|---|---:|---:|---:|
+| q001 · Şeker hastalığı teşhisi konan kişilerin ne kadarında ketoasidoz da bulunuyor? | 1 | 2 | 1 |
+| q002 · Çocuklarda tip 1 şeker hastalığı belirtileri ne kadar sürede ortaya çıkar? | miss | 1 | 4 |
+| q003 · Jüvenil diyabet terimi yerine bugün hangi isim kullanılıyor? | 1 | 1 | 1 |
+| q004 · Şeker hastalığı için tarama hangi yaş aralığında öneriliyor? | 1 | miss | 1 |
+| q005 · Tip 1 diyabetin kesin bir çözümü var mı? | 8 | 1 | 1 |
+| q006 · Nefes darlığı hastalığının görülme oranı ülkelere göre ne kadar değişiyor? | miss | 1 | miss |
+| q007 · Astım yüzünden yılda kaç kişi hayatını kaybediyor? | 4 | 1 | 1 |
+| q008 · Astımın kalıtımla ilgisi ne kadar güçlü? | 1 | miss | 7 |
+| q009 · Küçük yaşta erkek ve kız çocukları arasında astım sıklığı farkı var mı? | 1 | 2 | 1 |
+| q010 · Astımı ilk kez tıbbi olarak kim tarif etti? | 1 | 9 | 1 |
+| q011 · Baş ağrısı krizlerinde görme bozukluğu yaşayanların oranı nedir? | miss | 7 | 5 |
+| q012 · Migren atağı öncesi habercisi olan belirtiler ne kadar önce başlar? | 1 | 1 | 1 |
+| q013 · Migren ağrısı her zaman başın tek yanında mı olur? | 5 | 1 | 1 |
+| q014 · Aura evresi ne kadar sürer? | 3 | 1 | 1 |
+| q015 · Migrende hangi nörotransmitterin rolü olduğu düşünülüyor? | 1 | 1 | 1 |
+| q016 · Nezle benzeri hastalık kaç günde kendiliğinden geçer? | miss | miss | miss |
+| q017 · 1918 salgını ilk nerede görüldü? | 1 | 1 | 1 |
+| q018 · Böbrekte taş oluşan biri tekrar taş düşürme riskiyle karşılaşır mı? | 3 | 1 | 1 |
+| q019 · Böbrek taşı ağrısı ne kadar sürer? | miss | 2 | 6 |
+| q020 · Dünya nüfusunun ne kadarı hayatı boyunca böbrek taşı yaşıyor? | 1 | 1 | 1 |
+| q021 · İdrarda sitrat düşüklüğü hangi eşikle tanımlanır? | 1 | 3 | 1 |
+| q022 · Unutkanlık hastalığında genetik sebeplerin payı ne kadar? | miss | 4 | 1 |
+| q023 · Alzheimer hastalarının ne kadarında sanrı görülür? | 2 | miss | 4 |
+| q024 · Damardan giren bir maddeye karşı ağır alerjik tepki ne kadar çabuk başlar? | miss | 8 | miss |
+| q025 · Penisiline bağlı ağır alerji ne sıklıkla görülüyor? | 1 | miss | 8 |
+| q026 · Anafilakside nabız her zaman hızlanır mı? | 1 | 8 | 1 |
+| q027 · Sosyal kaygı sorunu olanlarda belirtiler ne zaman başlıyor? | 1 | 1 | 2 |
+| q028 · Travma sonrası stres bozukluğu her yıl kaç kişiyi etkiliyor? | 1 | 3 | 1 |
+| q029 · OKB kaygı bozuklukları arasında mı sayılıyor? | 3 | 2 | 2 |
+| q030 · Apandis iltihabı insanların ne kadarında görülüyor? | 5 | 6 | 1 |
+| q031 · Apandis ameliyatında kesi ne kadar büyüklükte yapılıyor? | 1 | 1 | 1 |
+| q032 · Damar sertliğinde tıkanmaların çoğu ne kadar daralmada meydana gelir? | miss | miss | miss |
+| q033 · İki uçlu duygudurum bozukluğunda kalıtımın payı ne kadar? | miss | miss | miss |
+| q034 · Bacak damarında pıhtı kollarda da olur mu? | 2 | 5 | 1 |
+| q035 · Damar pıhtısı ne zaman kronik sayılır? | miss | miss | miss |
+| q036 · Cilt iltihabı ruh sağlığını etkiliyor mu? | miss | miss | miss |
+| q037 · Sara hastalığında tedaviye yanıt oranı nedir? | miss | miss | miss |
+| q038 · Nöbetleri duran hastalarda ilaç ne kadar sürdürülür? | 1 | miss | 5 |
+| q039 · Hangi vitamin eksikliği nöbetlere yol açabiliyor? | miss | miss | miss |
+| q040 · Yaygın kas ağrısı sendromunda kaç hassas nokta tanımlanmış? | 2 | 2 | 1 |
+| q041 · Romatizma hastalarında fibromiyalji ne sıklıkla eşlik ediyor? | 2 | 1 | 1 |
+| q042 · Göz içi basıncı kaça kadar normal kabul edilir? | 1 | 1 | 1 |
+| q043 · Ürik asit birikimi hastalığının ana sebebi nedir? | 5 | miss | 8 |
+| q044 · Gut hastalarında metabolik sendrom ne kadar sık görülür? | 2 | 2 | 2 |
+| q045 · Sarılık virüsü bulaştıktan ne kadar sonra belirti verir? | miss | 2 | miss |
+| q046 · Hepatit C kaç kişide ağır belirti yapıyor? | miss | 4 | 5 |
+| q047 · Hepatit C taşıyanlarda karaciğer sertleşmesi ne kadar sürede gelişir? | miss | 6 | 9 |
+| q048 · Tiroit az çalıştığında hormon değerleri nasıl çıkar? | 4 | 7 | 5 |
+| q049 · Kalp krizi ağrısı ne kadar sürer ve pozisyonla değişir mi? | 1 | miss | 1 |
+| q050 · Sigaranın kalp damar hastalıklarındaki payı nedir? | miss | miss | 10 |
+| q051 · Kan nakli hangi hemoglobin değerinin altında gerekir? | 3 | 4 | 4 |
+| q052 · Göz merceği ameliyatı ilk kim tarafından tanımlandı? | 1 | 1 | 1 |
+| q053 · Sigara dumanında kaç kimyasal madde bulunuyor? | miss | 1 | 4 |
+| q054 · Beyin zarı iltihabının en sık belirtisi nedir? | miss | miss | miss |
+| q055 · Yetişkinlerde bakteriyel menenjite en çok hangi mikroplar yol açıyor? | 2 | miss | 3 |
+| q056 · MS hastalığı en çok hangi yaş grubunu etkiliyor? | 4 | miss | miss |
+| q057 · Aşırı kiloda genetik faktörlerin rolü ne kadar? | miss | 2 | 1 |
+| q058 · Emzirmeye doğumdan ne kadar sonra başlanmalı? | 1 | 1 | 1 |
+
+Check the rankings against the saved relevance arrays for [BM25](results/perquery_sentence_bm25_stem5.json), [dense](results/perquery_hierarchical_dense.json), [hybrid](results/perquery_hierarchical_hybrid_rrf.json).
+
+</details>
+
+[Run on a CPU](#try-it-on-a-cpu) · [Use your own files](docs/usage.md) · [Review one question in Turkish](#bir-soruyu-incele) · [Compare models](docs/results.md)
+
+## Try it on a CPU
+
+Run this in a fresh checkout. The repository includes the questions and
+Wikipedia snapshot. Both BM25 variants run without downloading a model.
+
 ```bash
-pip install turkish-rag-eval
-turkish-rag-eval run --corpus ./belgelerim --gold ./sorular.json --retrievers bm25_nostem bm25_stem5
-turkish-rag-eval report
+git clone https://github.com/RizgarOzan/turkish-rag-eval.git
+cd turkish-rag-eval
+python -m pip install -e .
+turkish-rag-eval run --retrievers bm25_nostem bm25_stem5 --out ../first-run
 ```
 
-That runs the BM25 half on the base install. Drop `--retrievers` after
-`pip install 'turkish-rag-eval[all]'` to add the dense and hybrid retrievers.
-In a folder corpus, a question's `doc_id` is the file's path relative to the
-folder (`diyabet.txt`).
+Look for the sentence rows in the terminal. On the bundled data, stemming
+moves nDCG@10 from 0.411 to 0.510. Open `../first-run/summary.json` for all six
+configurations. Keep your output outside `results/` to preserve the reference run.
+
+## Bir soruyu incele
+
+Türkçe okuyabiliyorsan kurulum yapmadan da katkı verebilirsin.
+[Coğrafya sorularından birini seç](https://github.com/RizgarOzan/turkish-rag-eval/issues/24)
+ve yanındaki kaynak bağlantısını aç. Sorunun tek bir doğru cevabı var mı?
+[Taslakta](data/eval/contrib/llm-draft-cografya.json) işaretlenen cümle bu cevabı destekliyor mu?
+
+Sorun bulursan aynı işin altına soru kodunu, kaynak bağlantısını ve önerdiğin
+düzeltmeyi yaz. Örneğin `llm-cografya-001` sorusunda bölgenin adı geçmiyor.
+Soru tek başına okunduğunda hangi bölgenin kastedildiği anlaşılıyor mu?
+
+Yorum bırakmak için on soruyu birden üstlenmen gerekmiyor. Değişikliği
+kendin yapmak istersen [inceleme kurallarına](CONTRIBUTING.md#review-drafted-questions)
+bak. [Diğer açık incelemeler](https://github.com/RizgarOzan/turkish-rag-eval/issues?q=is%3Aissue+is%3Aopen+label%3Ahuman-review)
+arasından başka bir konu da seçebilirsin.
+
+## Use the benchmark elsewhere
+
+To compare embedding models on the same data, use MTEB's
+[`TurkishRAGEvalRetrieval`](https://github.com/embeddings-benchmark/mteb/blob/46446fd2c0059e4e60f9e86b8b065f3445416677/mteb/tasks/retrieval/tur/turkish_rag_eval.py)
+task. For an example outside Python, see the
+[hybrid search results in dotnet-rag-eval](https://github.com/mert-turkoglu/dotnet-rag-eval/blob/e29d7a488081f34862436651d8a0028e1cd7b31f/results/hybrid/summary.md).
+That report separates the 58 human-written queries from the expanded set
+of 296, which includes 238 draft questions.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RizgarOzan/turkish-rag-eval/main/docs/media/ask-q034-dark.gif">
