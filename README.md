@@ -10,7 +10,9 @@ chunking strategies, four retrievers and six embedding models on a
 hand-labelled Turkish gold set, with confidence intervals and query cost, and
 runs the same comparison on your own documents.
 
-**Which search would you ship?** On 58 Turkish questions, sentence BM25
+### Two questions where the ranking changes
+
+On 58 Turkish questions, sentence BM25
 found the answer in the first five results 37 times. Hierarchical hybrid
 search did it 40 times. The averages hide some reversals.
 
@@ -192,6 +194,14 @@ the model leaderboard with paired intervals, groundedness of eight generators,
 the stem-length and chunk-size sweeps, reranking, the stress test, int8, GPU
 and ONNX timings, and the `serve` load test. Tests rebuild every table there
 from the committed files in `results/`.
+
+### Limits
+
+- 58 queries is a small set; most of the table's ordering is not resolved by this much data.
+- The corpus is Wikipedia, so absolute scores are optimistic; the useful part is the comparison between configurations on the same corpus.
+- The 58 human questions have one annotator.
+
+Full list: [docs/DETAILS.md#limits](docs/DETAILS.md#limits).
 
 ## Licence
 
